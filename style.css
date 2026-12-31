@@ -354,6 +354,7 @@ header {
 }
 
 .project-card {
+  container-type: inline-size;
   position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
@@ -403,10 +404,56 @@ header {
   font-weight: 600;
 }
 
+.project-date {
+  color: var(--bg-cream);
+  font-size: 1.05rem;
+  font-style: italic;
+  margin-bottom: 8px;
+}
+
+@media (hover: none) {
+  .project-card {
+    aspect-ratio: auto;
+  }
+  .project-card .project-img {
+    aspect-ratio: 16 / 10;
+    height: auto;
+  }
+  .project-card:hover .project-img {
+    opacity: 1;
+    transform: none;
+  }
+  .project-overlay {
+    position: static;
+    opacity: 1;
+    background: transparent;
+    padding: 12px 0 4px;
+  }
+  .project-overlay h3 {
+    color: var(--cardinal);
+  }
+  .project-date {
+    color: var(--text-muted);
+  }
+  .project-overlay p {
+    display: none;
+  }
+}
+
 .project-overlay p {
   color: var(--bg-cream);
   font-size: 1.15rem;
   line-height: 1.45;
+}
+
+@container (max-width: 420px) {
+  .project-overlay { padding: 12px; }
+  .project-overlay h3 { font-size: 1.3rem; margin-bottom: 4px; }
+  .project-overlay p { font-size: 1rem; line-height: 1.25; }
+}
+
+@container (max-width: 330px) {
+  .project-overlay p { display: none; }
 }
 
 /* Project Detail Pages: Three Columns at 16:10 */
